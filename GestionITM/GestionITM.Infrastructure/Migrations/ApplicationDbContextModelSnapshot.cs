@@ -38,6 +38,12 @@ namespace GestionITM.Infrastructure.Migrations
                     b.Property<int>("Creditos")
                         .HasColumnType("int");
 
+                    b.Property<int>("Cupos")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CuposDisponibles")
+                        .HasColumnType("int");
+
                     b.Property<string>("Nombre")
                         .IsRequired()
                         .HasMaxLength(200)

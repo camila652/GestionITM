@@ -17,5 +17,10 @@ namespace GestionITM.Domain.Entities
         // Créditos académicos del curso
         [Range(0, 30)]
         public int Creditos { get; set; }
+
+        
+        [Required]
+        public int Cupos { get; set; } = 30;
+        public int CuposDisponibles { get; set; }
     }
 }

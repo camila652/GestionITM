@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:GestionITM.AppMovil.ViewModels"
+             x:Class="GestionITM.AppMovil.Views.CursosPage"
+             Title="Cursos Disponibles"
+             BackgroundColor="#F3F4F6">
+
+    <!-- Un solo Grid como contenido raíz -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 1. Título -->
+        <Border Grid.Row="0" BackgroundColor="#2563EB" Padding="20">
+            <Label Text="Catálogo de Cursos" 
+                   FontSize="24" FontAttributes="Bold" 
+                   TextColor="White" HorizontalOptions="Center"/>
+        </Border>
+
+        <!-- 2. Lista de Cursos -->
+        <ScrollView Grid.Row="1" Margin="10">
+            <VerticalStackLayout>
+                <CollectionView ItemsSource="{Binding Cursos}"
+                                RemainingItemsThreshold="2"
+                                RemainingItemsThresholdReachedCommand="{Binding CargarMasCursosCommand}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="0,8" Padding="18" BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="15"/>
+                                </Border.StrokeShape>
+
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Código -->
+                                    <Label Grid.Row="0" Grid.Column="0" 
+                                           Text="{Binding Codigo}" 
+                                           FontSize="16" FontAttributes="Bold" 
+                                           TextColor="#6B7280"/>
+
+                                    <!-- Cupos -->
+                                    <Label Grid.Row="0" Grid.Column="1" 
+                                           Text="{Binding CuposDisponibles, StringFormat='{}{0} cupos'}" 
+                                           FontSize="15" FontAttributes="Bold" 
+                                           TextColor="#DC2626"/>
+
+                                    <!-- Nombre del curso -->
+                                    <Label Grid.Row="1" Grid.ColumnSpan="2" 
+                                           Text="{Binding Nombre}" 
+                                           FontSize="19" TextColor="#111827"
+                                           Margin="0,8,0,10"
+                                           LineBreakMode="WordWrap"/>
+
+                                    <!-- Botón Matricular -->
+                                    <Button Grid.Row="2" Grid.ColumnSpan="2" 
+                                            Text="Matricularme en este curso" 
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:CursosViewModel}}, Path=MatricularCursoCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="#10B981"
+                                            TextColor="White"
+                                            FontSize="16"
+                                            FontAttributes="Bold"
+                                            HeightRequest="50"
+                                            CornerRadius="10"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- 3. Indicador de carga -->
+        <ActivityIndicator Grid.Row="2" 
+                           IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           Color="#2563EB"
+                           HeightRequest="40"
+                           WidthRequest="40"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center"
+                           Margin="0,0,0,15"/>
+    </Grid>
+</ContentPage>

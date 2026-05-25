@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:GestionITM.AppMovil.ViewModels"
+             x:Class="GestionITM.AppMovil.Views.LoginPage"
+             Title="Iniciar Sesión"
+             BackgroundColor="#F3F4F6">
+
+    <VerticalStackLayout Spacing="20" 
+                         Padding="30" 
+                         VerticalOptions="Center" 
+                         HorizontalOptions="Fill">
+
+        <Label Text="Ecosistema ITM"
+               FontSize="32"
+               FontAttributes="Bold"
+               TextColor="#111827"
+               HorizontalOptions="Center" />
+
+        <Label Text="Módulo de Matrículas (Nivel 5)"
+               FontSize="16"
+               TextColor="#4B5563"
+               HorizontalOptions="Center"
+               Margin="0,0,0,20"/>
+
+        <Border StrokeThickness="1" Stroke="#D1D5DB" BackgroundColor="White">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="8"/>
+            </Border.StrokeShape>
+            <Entry Keyboard="Email"
+                   Placeholder="Correo del Estudiante"
+                   Text="{Binding Email}"
+                   TextColor="#111827"
+                   PlaceholderColor="#9CA3AF"
+                   Margin="5,2" />
+        </Border>
+
+        <Border StrokeThickness="1" Stroke="#D1D5DB" BackgroundColor="White">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="8"/>
+            </Border.StrokeShape>
+            <Entry IsPassword="True"
+                   Placeholder="Contraseña"
+                   Text="{Binding Password}"
+                   TextColor="#111827"
+                   PlaceholderColor="#9CA3AF"
+                   Margin="5,2" />
+        </Border>
+
+        <ActivityIndicator IsRunning="{Binding IsBusy}" 
+                           IsVisible="{Binding IsBusy}" 
+                           Color="#2563EB" 
+                           HorizontalOptions="Center" />
+
+        <Button Text="Ingresar"
+                Command="{Binding LoginCommand}"
+                BackgroundColor="#2563EB"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="8"
+                HeightRequest="50"
+                Margin="0,10,0,0" />
+
+    </VerticalStackLayout>
+</ContentPage>

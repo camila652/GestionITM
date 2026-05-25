@@ -1,6 +1,7 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using GestionITM.Domain.Interfaces;
 using GestionITM.Domain.Entities;
+
 
 namespace GestionITM.API.Controllers
 {
@@ -41,6 +42,28 @@ namespace GestionITM.API.Controllers
         {
             await _repository.AgregarAsync(curso);
             return CreatedAtAction(nameof(GetCurso), new { id = curso.Id }, curso);
+        }
+
+        // ENDPOINT: GET: api/curso/paginado
+        // Soporta la paginación de Nivel 5 para el scroll infinito de la app móvil
+        [HttpGet("paginado")]
+        public async Task<IActionResult> ObtenerCursosPaginados([FromQuery] int pagina = 1, [FromQuery] int registrosPorPagina = 10)
+        {
+            try
+            {
+                // Validaciones de seguridad por si mandan datos extraños
+                if (pagina <= 0) pagina = 1;
+                if (registrosPorPagina <= 0) registrosPorPagina = 10;
+
+                // Llama al método matemático que creamos en tu repositorio
+                var resultado = await _repository.ObtenerCursosPaginadosAsync(pagina, registrosPorPagina);
+
+                return Ok(resultado);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { error = "Error al obtener los cursos paginados.", detalle = ex.Message });
+            }
         }
     }
 }

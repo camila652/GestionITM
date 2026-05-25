@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PagosPolimorfismo")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3bcc7bcb19e44871c81aeff3390925dd9802db8c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3a4f5f968ccc6a993ef5e21898dfd979e076f80e")]
 [assembly: System.Reflection.AssemblyProductAttribute("PagosPolimorfismo")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PagosPolimorfismo")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HolaITM")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3a4f5f968ccc6a993ef5e21898dfd979e076f80e")]
 [assembly: System.Reflection.AssemblyProductAttribute("HolaITM")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HolaITM")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

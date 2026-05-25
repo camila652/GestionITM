@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SistemaNotificaciones")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+522c2cb38df1d29d67d0504ec3f3e84e763a8aec")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3a4f5f968ccc6a993ef5e21898dfd979e076f80e")]
 [assembly: System.Reflection.AssemblyProductAttribute("SistemaNotificaciones")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SistemaNotificaciones")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
